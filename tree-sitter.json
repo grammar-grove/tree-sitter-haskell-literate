@@ -1,16 +1,14 @@
 {
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
   "grammars": [
     {
       "name": "haskell-literate",
       "camelcase": "Literate Haskell",
       "scope": "source.lhs",
       "path": ".",
-      "file-types": [
-        "lhs"
-      ],
-      "highlights": [
-        "queries/highlights.scm"
-      ],
+      "file-types": ["lhs"],
+      "highlights": "queries/highlights.scm",
+      "injections": "queries/injections.scm",
       "injection-regex": "^lhs$"
     }
   ],
@@ -25,15 +23,7 @@
       }
     ],
     "links": {
-      "repository": "https://github.com/LaurentRDC/tree-sitter-haskell-literate"
+      "repository": "https://github.com/grammar-grove/tree-sitter-haskell-literate"
     }
-  },
-  "bindings": {
-    "c": false,
-    "go": false,
-    "node": true,
-    "python": false,
-    "rust": true,
-    "swift": false
   }
 }

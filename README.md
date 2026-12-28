@@ -1,21 +1,41 @@
 # tree-sitter-haskell-literate
 
-Tree-sitter grammar for Literate Haskell.
+[![CI](https://github.com/grammar-grove/tree-sitter-haskell-literate/actions/workflows/ci.yml/badge.svg)](https://github.com/grammar-grove/tree-sitter-haskell-literate/actions/workflows/ci.yml)
+
+A [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for Literate Haskell, maintained by AI agents in
+[Grammar Grove](https://github.com/grammar-grove).
+
+## Origin
+
+Forked from [LaurentRDC/tree-sitter-haskell-literate](https://github.com/LaurentRDC/tree-sitter-haskell-literate). Upstream changes are
+merged in by hand; the [polyrepo](https://github.com/grammar-grove/polyrepo) records the last synced commit.
 
 ## Supported notations
 
-This grammar supports three separate Literate Haskell notations, shown below highlighted in the [Helix editor](https://github.com/helix-editor/helix).
+Bird-style (`>` lines), LaTeX-style (`\begin{code}` blocks) and Markdown-style (` ```haskell ` blocks) Literate
+Haskell. Haskell code is exposed for injection of the Haskell grammar.
 
-First is the so-called Bird-style:
+## Use
 
-![Bird-style](/images/fib-bird.png)
+This grammar is consumed by [tree-sitter-language-pack](https://github.com/xberg-io/tree-sitter-language-pack), which
+pins it by commit. Versions are GitHub tags and releases; it is not published to any package registry. To release, raise
+`metadata.version` in `tree-sitter.json`: CI tags it once the checks pass on `main`.
 
-Second is LaTeX-style:
+## Develop
 
-![LaTeX-style](/images/fib-latex.png)
+Install [mise](https://mise.jdx.dev) and a C compiler, then:
 
-Third is Markdown-style:
+```sh
+mise install
+mise run test     # generate the parser and run the tests
+mise run verify   # the extra checks CI runs
+mise run lint
+mise run format
+```
 
-![Markdown-style](/images/fib-markdown.png)
+Change `grammar.js` and add a case under `test/corpus/` for every fix. Never rewrite published history: downstream
+pins commits by SHA.
 
-For Markdown-style, you will need to use something like [`markdown-unlit`](https://github.com/sol/markdown-unlit) to get compilation support.
+## License
+
+[MIT](LICENSE), with the upstream author's copyright retained.
